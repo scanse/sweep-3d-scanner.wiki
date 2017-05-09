@@ -1,6 +1,8 @@
 ## Setup:
 This page details how to install the software on a Raspberry Pi. We recommend you start from a pre-built image, but also highly recommend that you familiarize yourself with the code that comes pre-installed. You'll get a lot more out of the project that way.
 
+---
+
 ### Installing a Pre-Built image on a Raspberry Pi
 Modifying a fresh raspberry pi to work with the `sweep-3d-scanner` code can be a lengthy process. Additionally, the `sweep-3d-scanner` code and its dependencies will evolve and improve rapidly. You can always ssh into the pi and update the scanner code to the latest revision, but this can be cumbersome. 
 
@@ -19,6 +21,7 @@ As an alternative, we provide pre-built downloadable raspbian images. These imag
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
 ---
+
 ### Setting up Raspberry Pi from Scratch
 Even if you are developing and modifying the code, it can be easier to start with the pre-built image. However, if you are really determined to set up the Pi from scratch, here are the general steps:
 
