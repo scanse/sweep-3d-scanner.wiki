@@ -1,14 +1,17 @@
 1. Use [Etcher](https://etcher.io/) to install the latest Raspbian image (`Jessie-Lite`) from [https://www.raspberrypi.org/downloads/raspbian/](https://www.raspberrypi.org/downloads/raspbian/) onto the Pi.
 
-2. Use a monitor and keyboard to access Raspi-config, then:
-- enable SSH Server
-- enable I2C
-- Disable the serial console
+2. Setup the Pi:
+Use a monitor and keyboard to access Raspi-config, and:
+  - enable SSH Server
+  - enable I2C
+  - Disable the serial console
 
-3. Plug the pi into ethernet, then SSH into the Pi and update
+Plug the pi into Ethernet, then SSH into the Pi and update
 ```bash
 sudo apt-get update && sudo apt-get upgrade
 ```
+
+3. Setup the Pi to host a wireless access point, by following [this tutorial](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/).
 
 4. Install git, cmake and node
 ```bash
@@ -64,7 +67,13 @@ sudo apt-get install python-dev
 sudo python setup.py install
 ```
 
-8. Install `sweep-3d-scanner`
+8. Install numPy
+```bash
+sudo apt-get install python-numpy
+```
+
+
+9. Install `sweep-3d-scanner`
 ```bash
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-3d-scanner
@@ -72,7 +81,7 @@ cd sweep-3d-scanner
 npm install
 ```
 
-9. Run webserver on startup
+10. Run webserver on startup
 Modify the `/etc/rc.local` file to launch the node webapp on start. Add the following line before `exit 0`
 ```bash
 ...
