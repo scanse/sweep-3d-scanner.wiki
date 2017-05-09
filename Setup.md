@@ -1,5 +1,5 @@
 ## Setup:
-Text...
+This page details how to install the software on a Raspberry Pi. We recommend you start from the pre-build image, but also highly recommend that you familiarize yourself with the code that comes pre-installed. You'll get a lot more out of the project that way.
 
 ### Installing a Pre-Built image on a Raspberry Pi
 Modifying a fresh raspberry pi to work with the `sweep-3d-scanner` code can be a lengthy process. Additionally, the `sweep-3d-scanner` code and its dependencies will evolve and improve rapidly. You can always ssh into the pi and update the scanner code to the latest revision, but this can be cumbersome. 
@@ -20,7 +20,7 @@ As an alternative, we provide pre-built downloadable raspbian images. These imag
 
 ---
 ### Setting up Raspberry Pi from Scratch
-Text...
+Even if you are developing and modifying the code, it can be easier to start with the pre-built image. However, if you are really determined to set up the Pi from scratch, here are the general steps:
 
 1. Use [Etcher](https://etcher.io/) to install the latest Raspbian image (`Jessie-Lite`) from [https://www.raspberrypi.org/downloads/raspbian/](https://www.raspberrypi.org/downloads/raspbian/) onto the Pi.
 
