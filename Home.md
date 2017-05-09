@@ -12,8 +12,8 @@ The goals of this documentation are:
 ### Table of Contents:
 - [[Broad Overview]]
 - [[Setup]]
-  - [[Installing Pre Built Image on RaspberryPi]]
-  - [[Setting up Raspberry Pi from Scratch]]
+  - Installing Pre Built Image on RaspberryPi
+  - Setting up Raspberry Pi from Scratch
 - [[Using the sweep-3d-scanner Webapp]]
   - Connecting to the Raspberry Pi
   - Opening the Webapp in a browser
