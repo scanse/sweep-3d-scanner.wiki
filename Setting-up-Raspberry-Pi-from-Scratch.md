@@ -22,7 +22,7 @@ sudo apt-get install cmake
 
 
 
-5. Create the follow directory:
+5. Create the follow directory `/home/pi/code/scanse/`:
 ```bash
 mkdir -p /home/pi/code/scanse/
 ```
