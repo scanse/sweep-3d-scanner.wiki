@@ -63,7 +63,9 @@ mkdir -p /home/pi/code/scanse/
 ```bash
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-sdk
-cd sweep-sdk/libsweep
+cd sweep-sdk
+git checkout stop-scanning-buffer-fix
+cd libsweep
 mkdir -p build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
