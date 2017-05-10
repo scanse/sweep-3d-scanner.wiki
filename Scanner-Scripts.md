@@ -34,7 +34,7 @@ python script_name.py
 Again, all scripts print in formatted JSON so the node webapp can easily parse the output.
 
 
-The code from the dummy_scanner/ directory only requires:
+The code from the `dummy_scanner/` directory only requires:
 - python + numpy module
 
 The following are NOT required:
