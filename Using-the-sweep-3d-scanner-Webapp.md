@@ -44,13 +44,23 @@ The scan process involves a few stages. The status of the scan will be conveyed 
 - Scan in Progress... (duration of scan)
 - Finished scan!
 
-![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2.PNG)
-![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3.PNG)
-![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4.PNG)
+![scan progress 1](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2.PNG)
+![scan progress 2](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3.PNG)
+![scan progress 3](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4.PNG)
+
+**Note:** The application might error in various places (underlying SDK, python bindings, python scanner script, node script etc.). Some of these errors are properly detected, and reported to the user via an error message on the front-end. However, in the early stages of development, occasionally an error slips through undetected and causes the script to hang. If the UI hasn't changed in a relatively long period of time, then it is likely some error occurred. If this is the case, the webapp should still receive routing requests. Simply navigate back to the homepage and reboot the Pi with the "Restart" button. Then connect to the access point and try again.
 
 ---
 
 ### Managing scan files
+Once you've performed a scan, you can download or delete the file from the `File Manager`, which is accessible from the button on the home page. 
+
+- Use the dropdown to select a scan file.
+- Press the blue download button to download the scan file to your computer or phone. 
+- Press the red delete button to delete the scan file from the Raspberry Pi.
+ 
+![file manager](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/file_manager_1.PNG
+)
 
 ---
 
