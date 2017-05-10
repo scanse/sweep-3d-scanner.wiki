@@ -35,13 +35,7 @@ Similarly, the scanner web application provides an easy button to restart the pi
 3. Press the "Start Scan" Button to begin the scan. 
 
 The scan process involves a few stages. The status of the scan will be conveyed in the GUI. You should see the following sequence:
-1.
-2.
-3.
-4.
-5.
-6.
-
+... WIP
 
 
 ---
