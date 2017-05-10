@@ -6,6 +6,14 @@ Work in Progress...
 
 ---
 
+### Concept
+
+---
+
+### Design Philosophy
+
+---
+
 ### Application Structure
 
 ---
