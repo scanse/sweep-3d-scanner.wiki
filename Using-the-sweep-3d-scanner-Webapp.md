@@ -15,6 +15,7 @@ Work in Progress...
 2. Navigate to [http://172.24.1.1:8080](http://172.24.1.1:8080) in the url field as you would a normal webpage
 3. You should be presented with the home page of the scanner web application
 
+![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/homepage_1.PNG)
 ---
 
 ### Restarting/Shutting down the Raspberry Pi
@@ -27,6 +28,21 @@ Similarly, the scanner web application provides an easy button to restart the pi
 ---
 
 ### Performing a scan
+1. From the homepage, press the "Perform Scan" Button
+2. From the Scan Page, enter a name for the file and select the desired scan settings. The following scan settings are recommended for a good balance of performance and speed.
+![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_1.PNG)
+
+3. Press the "Start Scan" Button to begin the scan. 
+
+The scan process involves a few stages. The status of the scan will be conveyed in the GUI. You should see the following sequence:
+1.
+2.
+3.
+4.
+5.
+6.
+
+
 
 ---
 
