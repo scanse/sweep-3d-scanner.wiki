@@ -35,8 +35,18 @@ Similarly, the scanner web application provides an easy button to restart the pi
 3. Press the "Start Scan" Button to begin the scan. 
 
 The scan process involves a few stages. The status of the scan will be conveyed in the GUI. You should see the following sequence:
-... WIP
 
+- Resetting device (~11 seconds)
+- Adjusting device settings (~2 seconds)
+- Waiting for calibration routine and motor speed to stabilize (~8 seconds)
+- Resetting base to home position (~10-30 seconds depending on the starting position)
+- Initiating scan... (~2 seconds)
+- Scan in Progress... (duration of scan)
+- Finished scan!
+
+![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2.PNG)
+![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3.PNG)
+![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4.PNG)
 
 ---
 
