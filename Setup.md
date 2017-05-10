@@ -73,13 +73,19 @@ cmake --build .
 sudo cmake --build . --target install
 sudo ldconfig
 ```
-6. Install `sweeppy`
+7. Add `pi` user to dialout group (the sweep will not work without this change)
+```bash
+sudo adduser pi dialout
+sudo reboot
+```
+
+8. Install `sweeppy`
 ```bash
 cd /home/pi/code/scanse/sweep-sdk/sweeppy
 python setup.py install --user
 ```
 
-7. Install Adafruit libraries
+9. Install Adafruit libraries
 ```bash
 # prep
 sudo apt-get update
@@ -98,13 +104,13 @@ sudo apt-get install python-dev
 sudo python setup.py install
 ```
 
-8. Install numPy
+10. Install numPy
 ```bash
 sudo apt-get install python-numpy
 ```
 
 
-9. Install `sweep-3d-scanner`
+11. Install `sweep-3d-scanner`
 ```bash
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-3d-scanner
@@ -112,7 +118,7 @@ cd sweep-3d-scanner
 npm install
 ```
 
-10. Run webserver on startup
+12. Run webserver on startup
 Modify the `/etc/rc.local` file to launch the node webapp on start. Add the following line before `exit 0`
 ```bash
 ...
