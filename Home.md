@@ -21,8 +21,10 @@ The goals of this documentation are:
   - Performing a scan
   - Managing scan files
   - Other
-- [[Application Frameworks]]
+- [[Design]]
   - Overview
+  - Concept
+  - Design Philosophy
   - Application Structure
   - Managing Dependencies
   - Installing and Building
