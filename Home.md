@@ -2,7 +2,7 @@
 Welcome to the sweep-3d-scanner wiki! These pages document software developed for the open source sweep-3d-scanner community project.
 
 The goals of this documentation are:
-* Summarize how to to install the application
+* Summarize how to install the application
 * Summarize how the application operates, or is intended to operate
 * Get new developers up to speed with the source code
 * Highlight intended methods for developers to extend the functionality of the app
