@@ -8,7 +8,7 @@ Modifying a fresh raspberry pi to work with the `sweep-3d-scanner` code can be a
 As an alternative, we provide pre-built downloadable raspbian images. These images include all of the modifications to the pi, pre-installed dependencies, pre-installed scanner code etc. All you have to do is flash the image to an SD card and you can be up and running with a functional scanner. 
 
 1. Remove the SD card from the raspberry pi. Be sure to properly shutdown before hand using `sudo halt` or `sudo shutdown -h now` 
-2. Download the latest pre-built image from [here](coming soon).
+2. Download the latest pre-built image from [here](coming soon), and unzip it.
 3. Download [Etcher](https://etcher.io/).
 4. Insert the SD card into your computer. You'll likely need an adapter.
 5. Open Etcher
