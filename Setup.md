@@ -119,6 +119,7 @@ npm install
 ```
 
 12. Run webserver on startup
+
 Modify the `/etc/rc.local` file to launch the node webapp on start. Add the following line before `exit 0`
 ```bash
 ...
