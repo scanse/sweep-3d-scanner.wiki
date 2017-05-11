@@ -20,7 +20,7 @@ The code from the `scanner/` directory requires:
 
 ---
 
-### Dummy Version (`dummy_scanner/`)
+### Dummy Version
 The [`dummy_scanner/`](https://github.com/scanse/sweep-3d-scanner/tree/master/dummy_scanner)  directory contains dummy scripts that simulate the behavior of the normal scripts found in the `scanner/` directory. These dummy scripts are used in place of the normal scanner code when the main node web application is run with the dummy flag.
 ```bash
 node app.js -d
