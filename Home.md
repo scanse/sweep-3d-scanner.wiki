@@ -13,7 +13,7 @@ The goals of this documentation are:
 - [[Design Overview]]
   - Concept
   - Design Philosophy
-  - Application Structure
+  - Application Structure + Design
   - Directory Structure
   - Main Dependencies
   - Alternative Directions
