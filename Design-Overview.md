@@ -21,7 +21,7 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 
 ---
 
-### Application Structure
+### Application Structure + Design
 - node webserver (app)
   - express routing
   - jade templating for frontend
