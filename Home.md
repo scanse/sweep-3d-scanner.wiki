@@ -10,7 +10,7 @@ The goals of this documentation are:
 
 ---
 ### Table of Contents:
-- [[Overview]]
+- [[Design Overview]]
   - Concept
   - Design Philosophy
   - Application Structure
