@@ -20,7 +20,7 @@ The goals of this documentation are:
 - [[Setup]]
   - Installing Pre Built Image on RaspberryPi
   - Setting up Raspberry Pi from Scratch
-- [[Using the sweep-3d-scanner Webapp]]
+- [[Using the Webapp]]
   - Connecting to the Raspberry Pi
   - Opening the Webapp in a browser
   - Restarting/Shutting down the Raspberry Pi
