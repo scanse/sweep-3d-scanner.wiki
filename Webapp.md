@@ -41,7 +41,7 @@ However, the node webapp must be able to interpret the output of a python proces
 
 ---
 
-### Updating Client Side JavaScript
+### Requesting Status Updates from Client Side JavaScript
 
 The client (browser) side JavaScript has no way to tell what's happening on the Raspberry Pi unless the webapp provides that information. To avoid re-routing, the client JavaScript (ex: `public/javascript/scan/main.js`) will request status updates at regular intervals via AJAX.
 
