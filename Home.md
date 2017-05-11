@@ -10,7 +10,13 @@ The goals of this documentation are:
 
 ---
 ### Table of Contents:
-- [[Broad Overview]]
+- [[Overview]]
+  - Concept
+  - Design Philosophy
+  - Application Structure
+  - Directory Structure
+  - Main Dependencies
+  - Alternative Directions
 - [[Setup]]
   - Installing Pre Built Image on RaspberryPi
   - Setting up Raspberry Pi from Scratch
@@ -21,13 +27,6 @@ The goals of this documentation are:
   - Performing a scan
   - Managing scan files
   - Other
-- [[Design]]
-  - Concept
-  - Design Philosophy
-  - Application Structure
-  - Directory Structure
-  - Main Dependencies
-  - Alternative Directions
 - [[Scanner Scripts]]
 - [[Webapp]]
 - [[Developing on a Computer via Local Host]]
