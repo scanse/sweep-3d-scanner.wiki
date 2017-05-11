@@ -22,12 +22,12 @@ The goals of this documentation are:
   - Managing scan files
   - Other
 - [[Design]]
-  - Overview
   - Concept
   - Design Philosophy
   - Application Structure
-  - Managing Dependencies
-  - Installing and Building
+  - Directory Structure
+  - Main Dependencies
+  - Alternative Directions
 - [[Scanner Scripts]]
 - [[Webapp]]
 - [[Developing on a Computer via Local Host]]
