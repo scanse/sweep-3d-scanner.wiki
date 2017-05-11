@@ -58,7 +58,7 @@ The idea is to let other libraries do all the heavy lifting (ie: `libsweep` + `s
 
 ---
 
-### Alternatives
+### Alternative Directions
 The main design philosophy for the main scanner application is to keep things simple. But there are a lot of interesting directions to take the application in the future. 
 
 Other branches provide some experimentation with more powerful and expandable solutions. See the outdated [zmq-ipc](https://github.com/scanse/sweep-3d-scanner/tree/zmq-ipc) branch for a WIP using distributed zeromq patterns with a message schema like protobuff. This could extend the capabilities beyond IPC, to messaging multiple external applications for real time viewing of data etc.
