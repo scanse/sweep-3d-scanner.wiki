@@ -10,7 +10,7 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
   - Download a specific file
   - Delete a specific file
   - Trigger small troubleshooting scripts that test various components. To be used during device assembly or on error states.
-  - Shutdown RaspberryPi
+  - Shutdown or restart the RaspberryPi
 ---
 
 ### Design Philosophy
