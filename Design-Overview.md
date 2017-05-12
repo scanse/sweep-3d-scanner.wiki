@@ -24,13 +24,12 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 ### Application Structure + Design
 - node webserver (app)
   - express routing
-  - jade templating for frontend
+  - jade templates for front-end
   - standard view + route directory structure
-- simple client side javascript for user interaction
+- simple client side JavaScript for user interaction
 - app uses node's `child_process` module to spawn child processes that execute simple compartmentalized python scripts which interact with the sweep device (ie: perform scan)
-- `stdin` of the main process (node) and the `stdout` of the child process (python) are piped together, such that print -
-statements in python code are essentially messages received as JS events
-- python code provides updates about the scan progress using a simple message format encoded as stringified JSON, which the backend JS can easily decode and feed right off to the client side JS at the client’s request
+- `stdin` of the main process (node) and the `stdout` of the child process (python) are piped together, such that print statements in python code are essentially messages received as JS events
+- python code provides updates about the scan progress using a simple message format encoded as stringified JSON, which the back-end JavaScript can easily decode and feed right off to the client side JavaScript at the client’s request
 
 ---
 
@@ -38,10 +37,10 @@ statements in python code are essentially messages received as JS events
 - `dummy_scanner/`: contains dummy versions of the scripts from the `scanner/` directory
 - `output_scans/`: where .csv output scan files are stored
 - `public/`: contains static files (express will look here)
-  - `javascript/`: client-side javascript (includes sub-directory for every page)
-  - `lib/`: libraries like jquery
+  - `javascript/`: client-side JavaScript (includes sub-directory for every page)
+  - `lib/`: libraries like jQuery
   - `stylesheets/`: style related stuff
-- `routes/`: contains scripts (1 per page) which handle routing + backend logic
+- `routes/`: contains scripts (1 per page) which handle routing + back-end logic
 - `scanner/`: contains python scripts for the actual scanner
 - `views/`: contains jade templates (1 per page) which handle the front end view
 - `app.js`: the main entry point to the app
