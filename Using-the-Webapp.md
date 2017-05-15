@@ -64,8 +64,7 @@ Once you've performed a scan, you can download or delete the file from the `File
 
 ---
 
-### Next Steps
-
+### Viewing scan files
 Try opening a scan file in excel or any text editor. The format is incredibly simple. It should be easy to integrate the scan files into your own software or pipeline. It wouldn't take much to parse the file in most major 3D software programs.
 
 Additionally, the [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) provides a lot of useful features for 3D-scans, including:
