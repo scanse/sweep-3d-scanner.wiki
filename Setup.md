@@ -54,7 +54,7 @@ sudo apt-get install cmake
 ...
 ```
 
-5. Create the follow directory `/home/pi/code/scanse/`:
+5. Create the following directory `/home/pi/code/scanse/`:
 ```bash
 mkdir -p /home/pi/code/scanse/
 ```
