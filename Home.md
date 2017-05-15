@@ -26,7 +26,7 @@ The goals of this documentation are:
   - Restarting/Shutting down the Raspberry Pi
   - Performing a scan
   - Managing scan files
-  - Other
+  - Viewing scan files
 - [[Scanner Scripts]]
   - Scanner Scripts
   - Dummy Version
