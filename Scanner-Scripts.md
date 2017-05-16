@@ -40,3 +40,7 @@ The code from the `dummy_scanner/` directory only requires:
 The following are NOT required:
 - any physical hardware (sweep sensor + raspberry pi + motor HAT + motors + limitswitch)
 - installation of `libsweep` or `sweeppy`
+
+---
+### Theory of Operation
+WIP...
