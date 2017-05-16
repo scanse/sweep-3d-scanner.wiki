@@ -30,6 +30,7 @@ The goals of this documentation are:
 - [[Scanner Scripts]]
   - Scanner Scripts
   - Dummy Version
+  - Theory of Operation
 - [[Webapp]]
   - Design Philosophy
   - Express Routing + Jade Templating
