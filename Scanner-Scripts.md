@@ -43,6 +43,8 @@ The following are NOT required:
 
 ---
 ### Theory of Operation
+
+#### Base Rotation
 The `Sweep` is a 2D scanning LiDAR device which uses a form of adaptive sampling. If you haven't read through the article on the Sweep's theory of operation, do so now:  [https://support.scanse.io/hc/en-us/articles/115006333327-Theory-of-Operation](https://support.scanse.io/hc/en-us/articles/115006333327-Theory-of-Operation) 
 
 The scanner scripts are designed around the Sweep's operation. Therefore it is crucial that you understand:
@@ -76,3 +78,14 @@ Consider the following image:
 - move the base quickly, assuming the base will finish moving before the sensor beam crosses over `END_DEAD_ZONE`
 
 Even if the motor speed fluctuates, this method is robust to drift because base movement is temporally relative to the 0&deg; mark. That is to say that base movement always occurs t<sub>wait</sub> seconds after the most recent scan arrival.
+
+#### Transforming Coordinates
+The scan data is provided by [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep) as a collection of 2D polar coordinates. To yield the appropriate 3D Cartesian coordinates, the data must be transformed.
+
+1. Transform 2D polar (distance, azimuth) samples to 3D Cartesian coordinates => (x,y,0)
+2. Transform the coordinates to account for the 90 degree mount angle of the sweep => (x,y,z)
+3. Transform the coordinates to account for the base angle => (x,y,z)
+
+**Note:** The base angle is incremented in the middle of a scan. Therefore, the first half of the scan is transformed using the base angle before the base moves, and the second half of the scan is transformed using the base angle after the base moves.
+
+If you are new to 3D coordinate transformations, check out [this wonderful chapter](http://vr.cs.uiuc.edu/vrch3.pdf) on geometric transformations which breaks things down quite nicely. 
