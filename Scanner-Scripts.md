@@ -47,19 +47,32 @@ The `Sweep` is a 2D scanning LiDAR device which uses a form of adaptive sampling
 
 The scanner scripts are designed around the Sweep's operation. Therefore it is crucial that you understand:
 - the sweep gathers 2D scans. You can think of this as a 2 dimensional plane.
-- the sweep delimits 360 degree scans by the reference 0 degree mark on the face of the device. The LED and thin groove line up with the 0 degree mark, and this never changes.
+- the sweep delimits 360&deg; scans by the reference 0&deg; mark on the face of the device. The LED and thin groove line up with the 0&deg; mark, and this never changes.
 - the sweep operates at an assumed constant motor speed.
 
 Using a 2D scanner to gather 3D scans is accomplished by:
-- mounting the device 90 degree from the horizontal. You can think of this as shifting the 2D scan plane from the horizontal ground plane to a vertical plane. Picture a piece of paper flat on a table. Then imagine picking the paper up and pressing it against a wall like a poster.
-- rotating the 2D vertical scan plane about its center vertical axis to cover all 3D dimensions. Because the 2D scanner captures an entire plane of information, the 2D scan plane need only rotate 180 degrees to capture a full 3D scan.
+- mounting the device 90&deg; from the horizontal. You can think of this as shifting the 2D scan plane from the horizontal ground plane to a vertical plane. Picture a piece of paper flat on a table. Then imagine picking the paper up and pressing it against a wall like a poster.
+- rotating the 2D vertical scan plane about its center vertical axis to cover all 3D dimensions. Because the 2D scanner captures an entire plane of information, the 2D scan plane need only rotate 180&deg; to capture a full 3D scan.
 
-A 3D scan can be thought of as slices of a sphere, all passing through the sphere's center. The Sweep rotates continuously, but the base does not rotate continuously. In between each scan, the base rotates by a fixed interval such that the next 2D scan represents a different slice of the environment. 
+So, a 3D scan is comprised of many 2D scans. The 2D scans can be thought of as slices of a sphere, all passing through the sphere's center. The Sweep rotates continuously to gather a 2D scan, and the base moves in intervals to accumulate a 3D scan. In between each scan, the base rotates by a fixed interval such that the next 2D scan represents a different "slice" of the environment. The picture below shows how the base moves such that the spinning 2D sensor captures a different "slice".
 
-The Sweep uses a form of adaptive sampling, meaning there is no fixed interval between sensor readings in the 2D scan plane. Therefore it is impossible to guarantee a consistent angular resolution within a 2D scan plane (slice). However the scanner will try to match the angular spacing between slices with the expected or average angular resolution of a 2D scan. This produces a final scan that looks uniform, because the horizontal and vertical densities are relatively similar.
-
-Recall that the Sweep rotates continuously. But there is an angular deadzone where the beam is passing over the base of the 3D scanner. The data from this angular deadzone is useless garbage. To be efficient, the scanner uses this angular deadzone as an opportunity to increment the base angle (ie: increment the slice of 3D space). Because the 0 degree mark does not fall within the deadzone, this requires a little bit of housekeeping to guarantee the proper base angle is used when converting each reading.
+![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/theory_of_operation/base_rotation_small.png)
 
 
+The Sweep uses a form of adaptive sampling, meaning there is no fixed interval between sensor readings in the 2D scan plane (refresh [here](https://support.scanse.io/hc/en-us/articles/115006333327-Theory-of-Operation)). Therefore it is impossible to guarantee a consistent angular resolution within a 2D scan plane (slice). However the scanner will try to match the angular spacing between slices with the expected or average angular resolution of a 2D scan. This produces a final scan that looks uniform, because the horizontal and vertical densities are relatively similar.
 
+Recall that the Sweep rotates continuously. But there is an angular deadzone where the beam is passing over the base of the 3D scanner. The data from this angular deadzone is useless garbage. To be efficient, the scanner uses this angular deadzone as an opportunity to increment the base angle (ie: rotate to gather the next "slice" of 3D space). Because the 0&deg; mark does not fall within the deadzone, this requires a little bit of housekeeping to guarantee the proper base angle is used when converting each reading. The scanner does not have a query-able encoder, and currently the [sweep-sdk](https://github.com/scanse/sweep-sdk) only provides complete scans. That means we have no way of knowing the angle of the Sweep's head. But we do know that the device is physically mounted in a consistent orientation, and that the 0&deg; mark (in-line with the LED on the face of the device) is pointed directly upward opposite the deadzone. 
 
+The [sweep-sdk](https://github.com/scanse/sweep-sdk) (more specifically [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep)) outputs a 2D scan consisting of all the sensor readings between [0:360] degrees. The complete scan becomes available just as the head passes over the 0&deg; mark, and `libsweep` begins collecting the next scan. Therefore, the arrival of a new scan can be considered an indication that the sensor beam has just passed the 0&deg; mark. So we can use the arrival of a new scan as an event and calculate when the base should move, such that the beam is over the deadzone during the movement phase. This is possible because:
+- angular distance between the 0&deg; mark and the beginning of the deadzone is known
+- the motor speed is assumed constant
+
+Consider the following image:
+![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/theory_of_operation/schematic_small.png)
+
+- new scan arrives at time t<sub>0</sub> = 0, we assume the beam has just passed over the 0&deg; mark
+- calculate t<sub>wait</sub>, the time required for the sensor beam to rotate between the 0&deg; mark and `START_DEAD_ZONE`
+- wait t<sub>wait</sub> seconds... at which point the beam should be crossing over `START_DEAD_ZONE`
+- move the base quickly, assuming the base will finish moving before the sensor beam crosses over `END_DEAD_ZONE`
+
+Even if the motor speed fluctuates, this method is robust to drift because base movement is temporally relative to the 0&deg; mark. That is to say that base movement always occurs t<sub>wait</sub> seconds after the most recent scan arrival.
