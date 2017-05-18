@@ -1,5 +1,6 @@
-# sweep-3d-scanner Wiki:
-Welcome to the sweep-3d-scanner wiki! These pages document software developed for the open source sweep-3d-scanner community project.
+# Welcome to the sweep-3d-scanner wiki! 
+
+These pages document software developed for the open source `sweep-3d-scanner` community project. 
 
 The goals of this documentation are:
 * Summarize how to install the application
