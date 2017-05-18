@@ -59,6 +59,7 @@ Using a 2D scanner to gather 3D scans is accomplished by:
 So, a 3D scan is comprised of many 2D scans. The 2D scans can be thought of as slices of a sphere, all passing through the sphere's center. The Sweep rotates continuously to gather 2D scans, and the base moves in intervals to build a 3D scan from the 2D scans. In between each 2D scan, the base rotates by a fixed interval such that the next 2D scan represents a different "slice" of the environment. The picture below shows how the base moves such that the spinning 2D sensor captures a different "slice".
 
 ![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/theory_of_operation/base_rotation_small.png)
+
 **Note:** Currently the base actually moves clockwise while scanning, not CCW.
 
 The Sweep uses a form of adaptive sampling, meaning there is no fixed interval between sensor readings in the 2D scan plane (refresh [here](https://support.scanse.io/hc/en-us/articles/115006333327-Theory-of-Operation)). Therefore it is impossible to guarantee a consistent angular resolution within a 2D scan plane (slice). However the scanner will try to match the angular spacing between slices with the expected or average angular resolution of a 2D scan. This produces a final scan that looks uniform, because the horizontal and vertical densities are relatively similar.
