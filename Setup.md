@@ -41,12 +41,12 @@ Use a monitor and keyboard to access Raspi-config, and:
   - enable I2C
   - Disable the serial console
 
-Plug the pi into Ethernet, then SSH into the Pi (using default raspian username + password) and update
+Plug the pi into Ethernet, then SSH into the Pi (using default Raspbian username + password) and update
 ```bash
 sudo apt-get update && sudo apt-get upgrade
 ```
 
-3. Setup the Pi to host a wireless access point, by following [this tutorial](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/).
+3. Setup the Pi to host a wireless access point, by following [this tutorial](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/). After this step, you'll connect to the pi by connecting to it's wifi access point `Pi3-AP` using password `raspberry`. Once connected to the access point, you can ssh into the pi using ip address `172.24.1.1` and password `raspberry`.
 
 4. Install git, cmake and node
 ```bash
