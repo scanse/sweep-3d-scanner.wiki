@@ -22,7 +22,7 @@ sudo raspi-config --expand-rootfs
 sudo shutdown -r now
 ```
 
-**Note:** To ssh into the pi after installing a pre-built image, use ip address `172.24.1.1` and password `raspberry`.
+**Note:** To ssh into the pi after installing a pre-built image, use ip address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
 
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
@@ -65,14 +65,13 @@ mkdir -p /home/pi/code/scanse/
 
 6. Install `sweep-sdk`
 ```bash
-# remove any existing libsweep installation
-sudo rm /usr/local/lib/libsweep*
-# retrieve latest version
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-sdk
 cd sweep-sdk
+
 # be sure to checkout the branch with a fix specific to the RaspberryPi
 git checkout stop-scanning-buffer-fix
+
 # install libsweep
 cd libsweep
 mkdir -p build
@@ -134,4 +133,59 @@ Modify the `/etc/rc.local` file to launch the node webapp on start. Add the foll
 ...
 su pi -c 'node /home/pi/code/scanse/sweep-3d-scanner/app.js < /dev/null &'
 exit 0
+```
+
+---
+
+### Updating Existing Code
+To update the existing code on a pre-build image:
+
+1. Plug the Pi into an ethernet port.
+
+2. Connect to the pi by either:
+- Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
+- Plug a keyboard and computer monitor into the pi. After you see the boot sequence and finally the output from the node webserver process, go ahead and try typing. It will prompt you for a login by showing something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspberry username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
+
+3. Update `sweep-sdk`
+
+```bash
+# retrieve latest version:
+cd /home/pi/code/scanse/sweep-sdk
+# Pull the latest from the branch with a fix specific to the RaspberryPi
+git pull origin stop-scanning-buffer-fix
+
+# uninstall existing libsweep installations:
+sudo rm /usr/local/lib/libsweep*
+
+# re-install updated libsweep:
+cd libsweep
+mkdir -p build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+sudo cmake --build . --target install
+sudo ldconfig
+```
+
+4. Update `sweeppy`
+
+```bash
+# Uninstall existing `sweeppy` installation:
+sudo rm /home/pi/.local/lib/python2.7/site-packages/sweeppy*
+
+# Reinstall updated `sweeppy`:
+cd /home/pi/code/scanse/sweep-sdk/sweeppy
+python setup.py install --user
+```
+
+5. Update `sweep-3d-scanner`
+```bash
+cd /home/pi/code/scanse/sweep-3d-scanner
+git pull origin master
+npm install
+```
+
+6. reboot to relaunch webserver
+```bash
+sudo reboot
 ```
