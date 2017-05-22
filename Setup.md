@@ -29,7 +29,7 @@ sudo shutdown -r now
 
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
-**Note:** It is likely that the latest pre-built image is out of date with the latest `sweep-3d-scanner` code, bug fixes and features. If you don't want to wait for a new image, you can install the latest image, ssh into the rPi and update the `sweep-3d-scanner` code.
+**Note:** It is likely that the latest pre-built image is out of date with the latest `sweep-3d-scanner` code, bug fixes and features. If you don't want to wait for a new image, you can install the latest image, ssh into the rPi and update the `sweep-3d-scanner` code. See the later section on [updating existing code](#updating-existing-code).
 
 ---
 
