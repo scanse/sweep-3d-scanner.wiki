@@ -2,8 +2,8 @@ This page details how to install the software on a Raspberry Pi. We recommend yo
 
 - [Installing a Pre-Built image on a Raspberry Pi](#installing-a-pre-built-image-on-a-raspberry-pi)
 - [Connecting to Raspberry Pi](#connecting-to-raspberry-pi)
-- [Setting up Raspberry Pi from Scratch](#setting-up-raspberry-pi-from-scratch)
 - [Updating Existing Code](#updating-existing-code)
+- [Setting up Raspberry Pi from Scratch](#setting-up-raspberry-pi-from-scratch)
 ---
 
 ### Installing a Pre-Built image on a Raspberry Pi
@@ -39,6 +39,59 @@ But, in order to modify, develop and update code on the Pi, you'll have to conne
 
 1. Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
 2. Plug a keyboard and monitor into the pi. After you see the boot sequence and finally the output from the node webserver process, go ahead and try typing. It will prompt you for a login by showing something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspbian username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
+
+---
+
+### Updating Existing Code
+To update the existing code on a pre-build image:
+
+1. Plug the Pi into an ethernet port.
+
+2. Connect to the rPi. See [Connecting to Raspberry Pi](#connecting-to-raspberry-pi) for more details. We recommend you get familiar with sshing into the rPi.
+
+3. Update `sweep-sdk`
+
+```bash
+# retrieve latest version:
+cd /home/pi/code/scanse/sweep-sdk
+# Pull the latest from the branch with a fix specific to the RaspberryPi
+git pull origin stop-scanning-buffer-fix
+
+# uninstall existing libsweep installations:
+sudo rm /usr/local/lib/libsweep*
+
+# re-install updated libsweep:
+cd libsweep
+mkdir -p build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+sudo cmake --build . --target install
+sudo ldconfig
+```
+
+4. Update `sweeppy`
+
+```bash
+# Uninstall existing `sweeppy` installation:
+sudo rm /home/pi/.local/lib/python2.7/site-packages/sweeppy*
+
+# Reinstall updated `sweeppy`:
+cd /home/pi/code/scanse/sweep-sdk/sweeppy
+python setup.py install --user
+```
+
+5. Update `sweep-3d-scanner`
+```bash
+cd /home/pi/code/scanse/sweep-3d-scanner
+git pull origin master
+npm install
+```
+
+6. reboot to relaunch webserver
+```bash
+sudo reboot
+```
 
 ---
 
@@ -145,57 +198,4 @@ Modify the `/etc/rc.local` file to launch the node webapp on start. Add the foll
 ...
 su pi -c 'node /home/pi/code/scanse/sweep-3d-scanner/app.js < /dev/null &'
 exit 0
-```
-
----
-
-### Updating Existing Code
-To update the existing code on a pre-build image:
-
-1. Plug the Pi into an ethernet port.
-
-2. Connect to the rPi. See [Connecting to Raspberry Pi](#connecting-to-raspberry-pi) for more details. We recommend you get familiar with sshing into the rPi.
-
-3. Update `sweep-sdk`
-
-```bash
-# retrieve latest version:
-cd /home/pi/code/scanse/sweep-sdk
-# Pull the latest from the branch with a fix specific to the RaspberryPi
-git pull origin stop-scanning-buffer-fix
-
-# uninstall existing libsweep installations:
-sudo rm /usr/local/lib/libsweep*
-
-# re-install updated libsweep:
-cd libsweep
-mkdir -p build
-cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
-cmake --build .
-sudo cmake --build . --target install
-sudo ldconfig
-```
-
-4. Update `sweeppy`
-
-```bash
-# Uninstall existing `sweeppy` installation:
-sudo rm /home/pi/.local/lib/python2.7/site-packages/sweeppy*
-
-# Reinstall updated `sweeppy`:
-cd /home/pi/code/scanse/sweep-sdk/sweeppy
-python setup.py install --user
-```
-
-5. Update `sweep-3d-scanner`
-```bash
-cd /home/pi/code/scanse/sweep-3d-scanner
-git pull origin master
-npm install
-```
-
-6. reboot to relaunch webserver
-```bash
-sudo reboot
 ```
