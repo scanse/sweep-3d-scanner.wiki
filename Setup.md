@@ -1,6 +1,7 @@
 This page details how to install the software on a Raspberry Pi. We recommend you start from a pre-built image, but also highly recommend that you familiarize yourself with the code that comes pre-installed. You'll get a lot more out of the project that way.
 
 - [Installing a Pre-Built image on a Raspberry Pi](#installing-a-pre-built-image-on-a-raspberry-pi)
+- [Connecting to Raspberry Pi](#connecting-to-raspberry-pi)
 - [Setting up Raspberry Pi from Scratch](#setting-up-raspberry-pi-from-scratch)
 - [Updating Existing Code](#updating-existing-code)
 ---
@@ -19,17 +20,25 @@ As a convenient alternative, we provide pre-built downloadable raspbian images. 
 7. Select the inserted SD card
 8. Hit `Flash`
 9. When Etcher is finished flashing the SD card, eject and remove the SD card. Then insert it into the raspberry pi.
-10. (Optional, but strongly recommended) Expand the filesystem to fill the space on the SD card. Connect the pi to a keyboard+monitor and run `sudo raspi-config`, then select "Expand Filesystem". Alternatively you can do this directly from the command line with:
+10. (Optional, but strongly recommended) Expand the filesystem to fill the space on the SD card. First connect to the rPi, either with a keyboard + monitor, or via ssh (recommended). For more detailed connection instructions, see [here](#connecting-to-raspberry-pi). From the command line, run `sudo raspi-config`, and select "Expand Filesystem". Alternatively, you can run the following commands directly from the command line:
 ```bash
 sudo raspi-config --expand-rootfs
 sudo shutdown -r now
 ```
 
-**Note:** To ssh into the pi after installing a pre-built image, use ip address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
-
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
 **Note:** It is likely that the latest pre-built image is out of date with the latest `sweep-3d-scanner` code, bug fixes and features. If you don't want to wait for a new image, you can install the latest image, ssh into the rPi and update the `sweep-3d-scanner` code. See the later section on [updating existing code](#updating-existing-code).
+
+---
+
+### Connecting to Raspberry Pi
+The pre-built image automatically launches a node webserver process every time the rPi boots up. During normal use, you'll interface with the scanner application via a web-browser. See [Using the Webapp](https://github.com/scanse/sweep-3d-scanner/wiki/Using-the-Webapp) for details. 
+
+But, in order to modify, develop and update code on the Pi, you'll have to connect to it directly. Once you have installed the pre-built image, this can be accomplished in different ways. Here are two options (we recommend the first):
+
+1. Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
+2. Plug a keyboard and monitor into the pi. After you see the boot sequence and finally the output from the node webserver process, go ahead and try typing. It will prompt you for a login by showing something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspbian username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
 
 ---
 
@@ -145,9 +154,7 @@ To update the existing code on a pre-build image:
 
 1. Plug the Pi into an ethernet port.
 
-2. Connect to the rPi. This can be accomplished in different ways. Here are two options (we recommend the first):
-- Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
-- Plug a keyboard and computer monitor into the pi. After you see the boot sequence and finally the output from the node webserver process, go ahead and try typing. It will prompt you for a login by showing something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspberry username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
+2. Connect to the rPi. See [Connecting to Raspberry Pi](#connecting-to-raspberry-pi) for more details. We recommend you get familiar with sshing into the rPi.
 
 3. Update `sweep-sdk`
 
