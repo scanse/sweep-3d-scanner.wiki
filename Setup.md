@@ -65,10 +65,15 @@ mkdir -p /home/pi/code/scanse/
 
 6. Install `sweep-sdk`
 ```bash
+# remove any existing libsweep installation
+sudo rm /usr/local/lib/libsweep*
+# retrieve latest version
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-sdk
 cd sweep-sdk
+# be sure to checkout the branch with a fix specific to the RaspberryPi
 git checkout stop-scanning-buffer-fix
+# install libsweep
 cd libsweep
 mkdir -p build
 cd build
