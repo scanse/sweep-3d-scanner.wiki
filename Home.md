@@ -21,6 +21,7 @@ The goals of this documentation are:
 - [[Setup]]
   - Installing Pre Built Image on RaspberryPi
   - Setting up Raspberry Pi from Scratch
+  - Updating Existing Code
 - [[Using the Webapp]]
   - Connecting to the Raspberry Pi
   - Opening the Webapp in a browser
