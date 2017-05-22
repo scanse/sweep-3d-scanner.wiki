@@ -41,7 +41,7 @@ Use a monitor and keyboard to access Raspi-config, and:
   - enable I2C
   - Disable the serial console
 
-Plug the pi into Ethernet, then SSH into the Pi and update
+Plug the pi into Ethernet, then SSH into the Pi (using default raspian username + password) and update
 ```bash
 sudo apt-get update && sudo apt-get upgrade
 ```
