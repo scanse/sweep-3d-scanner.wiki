@@ -5,7 +5,7 @@ This page details how to install the software on a Raspberry Pi. We recommend yo
 ### Installing a Pre-Built image on a Raspberry Pi
 Modifying a fresh raspberry pi to work with the `sweep-3d-scanner` code can be a lengthy process. Additionally, the `sweep-3d-scanner` code and its dependencies will evolve and improve rapidly. You can always ssh into the pi and update the scanner code to the latest revision, but this can be cumbersome. 
 
-As an alternative, we provide pre-built downloadable raspbian images. These images include all of the modifications to the pi, pre-installed dependencies, pre-installed scanner code etc. All you have to do is flash the image to an SD card and you can be up and running with a functional scanner. 
+As a convenient alternative, we provide pre-built downloadable raspbian images. These images include all of the modifications to the pi, pre-installed dependencies, pre-installed scanner code etc. All you have to do is flash the image to an SD card and you can experiment with the scanner. 
 
 1. Remove the SD card from the raspberry pi. Be sure to properly shutdown before hand using `sudo halt` or `sudo shutdown -h now` 
 2. Download the latest pre-built image and unzip it. You can download pre-built images for each release [here](https://github.com/scanse/sweep-3d-scanner/releases).
@@ -21,6 +21,8 @@ As an alternative, we provide pre-built downloadable raspbian images. These imag
 sudo raspi-config --expand-rootfs
 sudo shutdown -r now
 ```
+
+**Note:** To ssh into the pi after installing a pre-built image, use ip address `172.24.1.1` and password `raspberry`.
 
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
