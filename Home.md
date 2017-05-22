@@ -20,6 +20,7 @@ The goals of this documentation are:
   - Alternative Directions
 - [[Setup]]
   - Installing Pre Built Image on RaspberryPi
+  - Connecting to Raspberry Pi
   - Setting up Raspberry Pi from Scratch
   - Updating Existing Code
 - [[Using the Webapp]]
