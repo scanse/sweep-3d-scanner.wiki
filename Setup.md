@@ -20,7 +20,7 @@ As a convenient alternative, we provide pre-built downloadable raspbian images. 
 7. Select the inserted SD card
 8. Hit `Flash`
 9. When Etcher is finished flashing the SD card, eject and remove the SD card. Then insert it into the raspberry pi.
-10. (Optional, but strongly recommended) Expand the filesystem to fill the space on the SD card. First connect to the rPi, either with a keyboard + monitor, or via ssh (recommended). For more detailed connection instructions, see [here](#connecting-to-raspberry-pi). From the command line, run `sudo raspi-config`, and select "Expand Filesystem". Alternatively, you can run the following commands directly from the command line:
+10. (Optional, but strongly recommended) Expand the filesystem to fill the space on the SD card. First connect to the rPi (see [Connecting to Raspberry Pi](#connecting-to-raspberry-pi)). From the command line, run `sudo raspi-config`, and select "Expand Filesystem". Alternatively, you can run the following commands directly from the command line:
 ```bash
 sudo raspi-config --expand-rootfs
 sudo shutdown -r now
@@ -106,7 +106,7 @@ Use a monitor and keyboard to access Raspi-config, and:
   - enable I2C
   - Disable the serial console
 
-Plug the pi into Ethernet, then SSH into the Pi (using default Raspbian username + password) and update
+Plug the pi into Ethernet and update:
 ```bash
 sudo apt-get update && sudo apt-get upgrade
 ```
