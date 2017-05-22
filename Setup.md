@@ -145,7 +145,7 @@ To update the existing code on a pre-build image:
 
 1. Plug the Pi into an ethernet port.
 
-2. Connect to the pi by either:
+2. Connect to the rPi. This can be accomplished in different ways. Here are two options (we recommend the first):
 - Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
 - Plug a keyboard and computer monitor into the pi. After you see the boot sequence and finally the output from the node webserver process, go ahead and try typing. It will prompt you for a login by showing something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspberry username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
 
