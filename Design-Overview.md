@@ -34,7 +34,6 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 ---
 
 ### Directory structure
-- `dummy_scanner/`: contains dummy versions of the scripts from the `scanner/` directory
 - `output_scans/`: where .csv output scan files are stored
 - `public/`: contains static files (express will look here)
   - `javascript/`: client-side JavaScript (includes sub-directory for every page)
@@ -42,6 +41,7 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
   - `stylesheets/`: style related stuff
 - `routes/`: contains scripts (1 per page) which handle routing + back-end logic
 - `scanner/`: contains python scripts for the actual scanner
+  - `dummy/`: contains dummy versions of the scripts from the `scanner/` directory (for development on a local machine without scanner hardware)
 - `views/`: contains jade templates (1 per page) which handle the front end view
 - `app.js`: the main entry point to the app
 
