@@ -55,7 +55,7 @@ To update the existing code on a pre-build image:
 # retrieve latest version:
 cd /home/pi/code/scanse/sweep-sdk
 # Pull the latest from the branch with a fix specific to the RaspberryPi
-git pull origin stop-scanning-buffer-fix
+git pull origin master
 
 # uninstall existing libsweep installations:
 sudo rm /usr/local/lib/libsweep*
@@ -132,13 +132,9 @@ mkdir -p /home/pi/code/scanse/
 ```bash
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-sdk
-cd sweep-sdk
-
-# be sure to checkout the branch with a fix specific to the RaspberryPi
-git checkout stop-scanning-buffer-fix
 
 # install libsweep
-cd libsweep
+cd sweep-sdk/libsweep/
 mkdir -p build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
