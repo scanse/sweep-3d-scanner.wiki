@@ -3,7 +3,7 @@ Work in Progress...
 ---
 
 ## Concept
-Running the application with `dummy` flag replaces the normal python scripts (from the `scanner/` directory) with heavily modified dummy versions (from the `dummy_scanner/` directory). These dummy scripts simulate the behavior of the scanning hardware. This enables rapid development of the webapp from a normal computer over localhost without requiring any scanner hardware or the installation of [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep) & [sweeppy](https://github.com/scanse/sweep-sdk/tree/master/sweeppy).
+Running the application with `dummy` flag replaces the normal python scripts (from the `scanner/` directory) with heavily modified dummy versions (from the `scanner/dummy/` directory). These dummy scripts simulate the behavior of the scanning hardware. This enables rapid development of the webapp from a normal computer over localhost without requiring any scanner hardware or the installation of [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep) & [sweeppy](https://github.com/scanse/sweep-sdk/tree/master/sweeppy).
 
 ## Quickstart
 Installing the webapp on your local machine:
