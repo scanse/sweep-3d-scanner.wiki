@@ -43,7 +43,9 @@ But, in order to modify, develop and update code on the Pi, you'll have to conne
 ---
 
 ### Updating Existing Code
-To update the existing code on a pre-build image:
+**Note:** Start by re-flashing the SD card with the latest release (pre-built image). You can check the [releases page](https://github.com/scanse/sweep-3d-scanner/releases) for new releases. 
+
+If you want to update code in between releases, it is possible to update the existing code on a pre-built image:
 
 1. Plug the Pi into an ethernet port.
 
