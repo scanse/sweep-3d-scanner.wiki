@@ -169,6 +169,7 @@ cd Adafruit_Python_GPIO
 sudo python setup.py install
 
 # install Scanse fork (with fixes) of Adafruit's Python MotorHat library
+cd /home/pi/code/scanse/
 git clone https://github.com/scanse/Adafruit-Motor-HAT-Python-Library
 cd Adafruit-Motor-HAT-Python-Library
 sudo apt-get install python-dev
