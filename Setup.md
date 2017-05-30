@@ -162,9 +162,9 @@ python setup.py install --user
 sudo apt-get update
 sudo apt-get install build-essential python-pip python-dev python-smbus git
 
-# install Scanse fork (with fixes) of Adafruit's Python GPIO library
+# install Adafruit's Python GPIO library
 cd /home/pi/code/scanse/
-git clone https://github.com/scanse/Adafruit_Python_GPIO
+git clone https://github.com/adafruit/Adafruit_Python_GPIO
 cd Adafruit_Python_GPIO
 sudo python setup.py install
 
