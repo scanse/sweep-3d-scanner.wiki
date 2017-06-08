@@ -195,6 +195,6 @@ npm install
 Modify the `/etc/rc.local` file to launch the node webapp on start. Add the following line before `exit 0`
 ```bash
 ...
-su pi -c 'node /home/pi/code/scanse/sweep-3d-scanner/app.js < /dev/null &'
+su pi -c 'node /home/pi/code/scanse/sweep-3d-scanner/app.js < /dev/null >& /home/pi/scanner_ouput.log &'
 exit 0
 ```
