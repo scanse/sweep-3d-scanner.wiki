@@ -104,33 +104,35 @@ Even if you are developing and modifying the code, it can be easier to start wit
 
 2. Setup the Pi:
 Use a monitor and keyboard to access Raspi-config, and:
-  - enable SSH Server
-  - enable I2C
-  - Disable the serial console
+  - Enable SSH Server (Interfacing Options -> SSH)
+  - Enable I2C (Interfacing Options -> I2C)
+  - Disable the login shell access over serial (Interfacing Options -> Serial)
+  - Enable the serial port hardware (Interfacing Options -> Serial)
 
 Plug the pi into Ethernet and update:
 ```bash
-sudo apt-get update && sudo apt-get upgrade
+sudo apt-get update
+sudo apt-get dist-upgrade
+sudo apt-get upgrade
 ```
 
-3. Setup the Pi to host a wireless access point, by following [this tutorial](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/). After this step, you'll connect to the pi by connecting to it's wifi access point `Pi3-AP` using password `raspberry`. Once connected to the access point, you can ssh into the pi using ip address `172.24.1.1` and password `raspberry`.
-
-4. Install git, cmake and node
+3. Install git, cmake and node
 ```bash
 # install git
 sudo apt-get install git
 # install cmake
 sudo apt-get install cmake
-#install node 6.10.x
+#install latest node
+# see https://github.com/audstanley/NodeJs-Raspberry-Pi/
 ...
 ```
 
-5. Create the following directory `/home/pi/code/scanse/`:
+4. Create the following directory `/home/pi/code/scanse/`:
 ```bash
 mkdir -p /home/pi/code/scanse/
 ```
 
-6. Install `sweep-sdk`
+5. Build and install `libsweep` library
 ```bash
 cd /home/pi/code/scanse/
 git clone https://github.com/scanse/sweep-sdk
@@ -144,13 +146,27 @@ cmake --build .
 sudo cmake --build . --target install
 sudo ldconfig
 ```
-7. Add `pi` user to dialout group (the sweep will not work without this change)
+
+6. Add `pi` user to dialout group (the sweep will NOT work without this change)
 ```bash
 sudo adduser pi dialout
 sudo reboot
 ```
 
-8. Install `sweeppy`
+7. Build and test the `libsweep` examples
+```bash
+cd ~/code/scanse/sweep-sdk/libsweep/examples
+mkdir -p build
+cd build
+cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake --build .
+
+# Test examples to make sure everything is working
+./example-c /dev/ttyUSB0
+./example-c++ /dev/ttyUSB0
+```
+
+8. Install and test `sweeppy`
 ```bash
 cd /home/pi/code/scanse/sweep-sdk/sweeppy
 python setup.py install --user
@@ -190,7 +206,9 @@ cd sweep-3d-scanner
 npm install
 ```
 
-12. Run webserver on startup
+12. Setup the Pi to host a wireless access point, by following [this tutorial](https://frillip.com/using-your-raspberry-pi-3-as-a-wifi-access-point-with-hostapd/). After this step, you'll connect to the pi by connecting to it's wifi access point `Pi3-AP` using password `raspberry`. Once connected to the access point, you can ssh into the pi using ip address `172.24.1.1` and password `raspberry`.
+
+13. Run webserver on startup
 
 Modify the `/etc/rc.local` file to launch the node webapp on start. Add the following line before `exit 0`
 ```bash
