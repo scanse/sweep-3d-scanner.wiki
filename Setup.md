@@ -42,7 +42,7 @@ But, in order to modify, develop and update code on the Pi, you'll have to conne
 
 ---
 
-### Updating Existing Code (WARNING sweep-sdk  `v1.2.0` introduced a bug on Raspberry Pi's. DO NOT update until this is fixed)
+### Updating Existing Code
 **Note:** Start by re-flashing the SD card with the latest release (pre-built image). You can check the [releases page](https://github.com/scanse/sweep-3d-scanner/releases) for new releases. 
 
 If you want to update code in between releases, it is possible to update the existing code on a pre-built image:
