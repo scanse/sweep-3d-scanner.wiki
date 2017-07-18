@@ -54,16 +54,20 @@ If you want to update code in between releases, it is possible to update the exi
 3. Update `sweep-sdk`
 
 ```bash
+# start from the parent directory
+cd /home/pi/code/scanse/
+
+# delete the current sweep-sdk files
+rm -rf sweep-sdk
+
 # retrieve latest version:
-cd /home/pi/code/scanse/sweep-sdk
-# Pull the latest from the branch with a fix specific to the RaspberryPi
-git pull origin master
+git clone https://github.com/scanse/sweep-sdk
 
 # uninstall existing libsweep installations:
 sudo rm /usr/local/lib/libsweep*
 
 # re-install updated libsweep:
-cd libsweep
+cd sweep-sdk/libsweep
 mkdir -p build
 cd build
 cmake .. -DCMAKE_BUILD_TYPE=Release
@@ -85,8 +89,17 @@ python setup.py install --user
 
 5. Update `sweep-3d-scanner`
 ```bash
-cd /home/pi/code/scanse/sweep-3d-scanner
-git pull origin master
+# start from parent directory
+cd /home/pi/code/scanse/
+
+# remove existing sweep-3d-scanner files
+rm -rf sweep-3d-scanner
+
+# acquire updated sweep-3d-scanner files
+git clone https://github.com/scanse/sweep-3d-scanner
+
+# install dependencies
+cd sweep-3d-scanner
 npm install
 ```
 
