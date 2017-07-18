@@ -23,7 +23,7 @@ As a convenient alternative, we provide pre-built downloadable raspbian images. 
 10. Expand the filesystem to fill the space on the SD card. First connect to the rPi (see [Connecting to Raspberry Pi](#connecting-to-raspberry-pi)). From the command line, run `sudo raspi-config`, and select "Expand Filesystem". Alternatively, you can run the following commands directly from the command line:
 ```bash
 sudo raspi-config --expand-rootfs
-sudo shutdown -r now
+sudo reboot
 ```
 
 **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
