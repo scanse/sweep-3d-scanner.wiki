@@ -65,9 +65,29 @@ Once you've performed a scan, you can download or delete the file from the `File
 ---
 
 ### Viewing scan files
-Try opening a scan file in excel or any text editor. The format is incredibly simple. It should be easy to integrate the scan files into your own software or pipeline. It wouldn't take much to parse the file in most major 3D software programs.
+**File Format:**
 
-Additionally, the [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) provides a lot of useful features for 3D-scans, including:
+Try opening a scan file in excel or any text editor. The format is incredibly simple.
+- `SCAN_INDEX`: the index of the 2D scan to which this point belongs. See more info in the Theory of Operation section [here](https://github.com/scanse/sweep-3d-scanner/wiki/Scanner-Scripts).
+- `X`: the x coordinate of the 3d point
+- `Y`: the y coordinate of the 3d point
+- `Z`: the z coordinate of the 3d point
+- `SIGNAL_STRENGTH`: the signal strength of point (range 0:255)
+
+Example:
+```csv
+SCAN_INDEX,X,Y,Z,SIGNAL_STRENGTH
+0,-1,-89,498,183
+0,-1,-84,493,191
+0,-1,-79,495,191
+....
+```
+
+It should be easy to integrate these scan files into your own software or pipeline. It wouldn't take much to parse the file in most major 3D software programs.
+
+**Viewing:**
+
+The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) can open these CSV point cloud files directly, and provides a lot of useful features, including:
 - viewing multiple 3D scan files
 - transforming 3D scan files
 - merging transformed 3D scan files
@@ -75,3 +95,6 @@ Additionally, the [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections
 
 For more information regarding these tools, see the article: [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab).
 
+**Converting:**
+
+You could easily strip away columns from the `.csv` file to yield an XYZ ASCII file format which some programs can work with. Additionally, the Sweep Visualizer can be used to export point cloud files in .PLY binary format. Again, see [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab) for details. These .PLY files can then be opened with freely available programs such as meshlab or cloudcompare. From those programs you can export in a variety of other file formats.
