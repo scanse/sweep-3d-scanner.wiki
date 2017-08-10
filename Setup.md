@@ -9,7 +9,7 @@ This page details how to install the software on a Raspberry Pi. We recommend yo
 ### Installing a Pre-Built image on a Raspberry Pi
 Modifying a fresh raspberry pi to work with the `sweep-3d-scanner` code can be a lengthy process. Additionally, the `sweep-3d-scanner` code and its dependencies will evolve and improve rapidly. It would be cumbersome to restart from scratch every-time you wanted to update the code. 
 
-As a convenient alternative, we provide pre-built downloadable raspbian images. These images include all of the modifications to the pi, pre-installed dependencies, pre-installed scanner code etc. All you have to do is flash the image to an SD card and you can experiment with the scanner. 
+As a convenient alternative, we provide pre-built downloadable raspbian images. These images include all of the modifications to the pi, pre-installed dependencies, pre-installed scanner code etc. All you have to do is flash the image to an SD card and expand the file system. Then you can experiment with the scanner!
 
 1. Remove the SD card from the raspberry pi. Be sure to properly shutdown beforehand using `sudo halt` or `sudo shutdown -h now` 
 2. Download the latest pre-built image and unzip it. You can download pre-built images for each release [here](https://github.com/scanse/sweep-3d-scanner/releases).
