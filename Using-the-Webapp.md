@@ -95,6 +95,8 @@ The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Swe
 
 For more information regarding these tools, see the article: [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab).
 
+For an alternative viewing option (first person + Virtual Reality), checkout the [Unity Viewer project](https://github.com/scanse/sweep-3d-scanner-unity-viewer).
+
 **Converting:**
 
 You could easily strip away columns from the `.csv` file to yield an XYZ ASCII file format which some programs can work with. Additionally, the Sweep Visualizer can be used to export point cloud files in .PLY binary format. Again, see [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab) for details. These .PLY files can then be opened with freely available programs such as meshlab or cloudcompare. From those programs you can export in a variety of other file formats.
