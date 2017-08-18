@@ -41,7 +41,6 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
   - `stylesheets/`: style related stuff
 - `routes/`: contains scripts which handle routing + back-end logic
 - `scanner/`: contains python scripts for the actual scanner
-  - `dummy/`: contains dummy versions of the scripts from the `scanner/` directory (for development on a local machine without scanner hardware)
 - `views/`: contains jade templates (1 per page) which handle the front end view
 - `app.js`: the main entry point to the app
 
@@ -60,6 +59,6 @@ The idea is to let other libraries do all the heavy lifting (ie: `libsweep` + `s
 ### Alternative Directions
 Simplicity is the overarching design philosophy for the main scanner application. But there are a lot of interesting directions to take the application in the future. 
 
-Other branches provide some experimentation with more powerful and expandable solutions. See the outdated [zmq-ipc](https://github.com/scanse/sweep-3d-scanner/tree/zmq-ipc) branch for a WIP using distributed zeromq patterns with a message schema like protobuff. This could extend the capabilities beyond IPC, to messaging multiple external applications for real time viewing of data etc.
+More powerful and expandable solutions could easily be explored. Distributed zeromq patterns with a message schema like protobuff could extend the capabilities beyond IPC, to messaging multiple external applications for real time viewing of data etc. A more simple upgrade might involve switching to a python app that runs in parallel and communicating between node and python via zeroRPC (see discussion [here](https://github.com/scanse/sweep-3d-scanner/issues/36)).
 
 The `sweeppy` python bindings don't seem as robust as a well organized c++ application that uses `libsweep` directly. The scanner code could likely be cleaned up and re-written in c++ without too much effort.
