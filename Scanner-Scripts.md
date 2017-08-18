@@ -21,25 +21,24 @@ The code from the `scanner/` directory requires:
 ---
 
 ### Dummy Version
-The [`scanner/dummy/`](https://github.com/scanse/sweep-3d-scanner/tree/master/scanner/dummy)  directory contains dummy scripts that simulate the behavior of the normal scripts found in the `scanner/` directory. These dummy scripts are used in place of the normal scanner code when the main node web application is run with the dummy flag.
+The [`scanner/`](https://github.com/scanse/sweep-3d-scanner/tree/master/scanner)  directory contains dummy implementations of the base dependencies which simulate the behavior of the scanner hardware. These dummy implementations are used in place of the normal dependencies when the main node app is passed a dummy flag.
 ```bash
 node app.js -d
 ```
 
-Just as with the normal scanner scripts, the dummy versions can also be tested directly:
+The scanner scripts can also be tested directly using dummy dependencies:
 ```bash
-# from inside the dummy/ directory
-python script_name.py
+python script_name.py --use_dummy
 ```
 Again, all scripts print in formatted JSON so the node webapp can easily parse the output.
 
 
-The code from the `scanner/dummy/` directory only requires:
+When using the dummy dependencies, the scanner code only requires:
 - python + numpy module
 
 The following are NOT required:
 - any physical hardware (sweep sensor + raspberry pi + motor HAT + motors + limitswitch)
-- installation of `libsweep` or `sweeppy`
+- installation of `libsweep`, `sweeppy`, `Adafruit Motor HAT python library`, `GPIO`
 
 ---
 ### Theory of Operation
