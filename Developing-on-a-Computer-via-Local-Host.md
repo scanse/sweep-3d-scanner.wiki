@@ -3,7 +3,18 @@ Work in Progress...
 ---
 
 ## Concept
-Running the application with `dummy` flag replaces the normal python scripts (from the `scanner/` directory) with heavily modified dummy versions (from the `scanner/dummy/` directory). These dummy scripts simulate the behavior of the scanning hardware. This enables rapid development of the webapp from a normal computer over localhost without requiring any scanner hardware or the installation of [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep) & [sweeppy](https://github.com/scanse/sweep-sdk/tree/master/sweeppy).
+The scanner scripts (from the `scanner/` directory) depend on software libraries for the hardware used by the scanner. These dependencies include:
+- [libsweep library](https://github.com/scanse/sweep-sdk/tree/master/libsweep)
+- [sweeppy python bindings](https://github.com/scanse/sweep-sdk/tree/master/sweeppy)
+- [Adafruit Motor HAT Python Library](https://github.com/scanse/Adafruit-Motor-HAT-Python-Library)
+- GPIO on the Raspberry Pi
+
+In order to develop the scanner logic and the webapp without requiring these dependencies, the `scanner/` directory includes dummy implementations of the dependencies. The following dummy scripts simulate the behavior of the scanner hardware and dependencies:
+- `dummy_sweeppy.py`
+- `dummy_Adafruit_MotorHAT.py`
+- `dummy_GPIO.py`
+
+Running the node application with `dummy` replaces the dependencies in the python scripts with the dummy implementations. This enables rapid development of the webapp from a normal computer over localhost without requiring any scanner hardware or the installation of dependencies. All you need installed is node, python and numpy.
 
 ## Quickstart
 Installing the webapp on your local machine:
