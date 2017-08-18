@@ -18,12 +18,12 @@ Each page has a file in the `routes/` directory that manages the backend for tha
 
 The front end design/html is handled via [Jade](http://learnjade.com/), the default for express views. Each page has a jade file in the `views/` directory. Each jade file extends a base template (`views/layout.jade`) which is where all the common includes are called. The actual stylesheets reside in `public/stylsheets/`.
 
-Lastly, the browser (client-side) javascript for each page resides in a `public/javascript/<page_name>/main.js` file. For example, the `public/javascript/scan/main.js` handles all of the client-side logic for requesting updates about scan-progress and visually updating the progress bar.
+Lastly, the browser (client-side) javascript for each page resides in a `public/javascript/pages/<page_name>.js` file. For example, the `public/javascript/pages/scan.js` handles all of the client-side logic for requesting updates about scan-progress and visually updating the progress bar.
 
 To summarize, for each page:
 - `routes/<page_name>.js`: routing logic + backend
 - `views/<page_name>.jade`: front-end design template
-- `public/javascript/<page_name>/main.js`: client-side logic
+- `public/javascript/pages/<page_name>.js`: client-side logic
 
 ---
 
@@ -43,6 +43,6 @@ However, the node webapp must be able to interpret the output of a python proces
 
 ### Requesting Status Updates from Client Side JavaScript
 
-The client (browser) side JavaScript has no way to tell what's happening on the Raspberry Pi unless the webapp provides that information. To avoid re-routing, the client JavaScript (ex: `public/javascript/scan/main.js`) will request status updates at regular intervals via AJAX.
+The client (browser) side JavaScript has no way to tell what's happening on the Raspberry Pi unless the webapp provides that information. To avoid re-routing, the client JavaScript (ex: `public/javascript/pages/scan.js`) will request status updates at regular intervals via AJAX.
 
 The back end (ex: `routes/scan.js`) receives the request and sends back an update with the latest status message it has received from the child process that is executing a python script (ex: `scanner/scanner.py`).
