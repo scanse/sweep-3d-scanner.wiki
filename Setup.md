@@ -181,6 +181,7 @@ cmake --build .
 
 8. Install and test `sweeppy`
 ```bash
+sudo apt-get install python-setuptools
 cd /home/pi/code/scanse/sweep-sdk/sweeppy
 python setup.py install --user
 ```
