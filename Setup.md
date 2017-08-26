@@ -37,8 +37,8 @@ The pre-built image automatically launches a node webserver process every time t
 
 But, in order to modify, develop and update code on the Pi, you'll have to connect to it directly. Once you have installed the pre-built image, this can be accomplished in different ways. Here are two options (we recommend the first):
 
-1. Connect to the `Pi3-AP` wifi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `pi-dev-raspbian` instead of the IP address, but the IP address should work from any OS.
-2. Plug a keyboard and monitor into the pi. After the boot sequence finishes, you should be prompted for a login. The rPi will show something like `pi-dev-raspbian login:` where "pi-dev-raspbian" is the hostname. It is asking for a login username. Type the default raspbian username `pi`, and it should prompt you for a password. Type the default raspbian password `raspberry` and you should have access to the command line.
+1. Connect to the `Pi3-AP` WiFi access point from another computer and ssh into the rPi. Use IP address `172.24.1.1`, along with the default Raspbian username `pi` and password `raspberry`. If you are using a non-windows OS, you can likely use the hostname `sweep-3d-scanner` instead of the IP address, but the IP address should work from any OS.
+2. Plug a keyboard and monitor into the pi. After the boot sequence finishes, you should be prompted for a login. The rPi will show something like `sweep-3d-scanner login:` where "sweep-3d-scanner" is the hostname. It is asking for a login username. Type the default Raspbian username `pi`, and it should prompt you for a password. Type the default Raspbian password `raspberry` and you should have access to the command line.
 
 ---
 
