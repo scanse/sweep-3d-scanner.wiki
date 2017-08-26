@@ -36,7 +36,9 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 ### Directory structure
 - `output_scans/`: where .csv output scan files are stored
 - `public/`: contains static files (express will look here)
-  - `javascript/pages/`: browser/client-side JavaScript (1 script for every page)
+  - `javascript/`
+    - `pages/`: browser/client-side JavaScript (1 script for every page)
+    - `scanner/`: a library for code shared by various pages (front-end scanner settings, helper functions etc).
   - `lib/`: libraries like jQuery
   - `stylesheets/`: style related stuff
 - `routes/`: contains scripts which handle routing + back-end logic
