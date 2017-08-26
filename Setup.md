@@ -117,6 +117,7 @@ Even if you are developing and modifying the code, it can be easier to start wit
 
 2. Setup the Pi:
 Use a monitor and keyboard to access Raspi-config, and:
+  - Change the Host name to `sweep-3d-scanner`
   - Enable SSH Server (Interfacing Options -> SSH)
   - Enable I2C (Interfacing Options -> I2C)
   - Disable the login shell access over serial (Interfacing Options -> Serial)
