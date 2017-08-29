@@ -15,7 +15,7 @@ Work in Progress...
 2. Navigate to [http://172.24.1.1:8080](http://172.24.1.1:8080) in the url field as you would a normal webpage
 3. You should be presented with the home page of the scanner web application
 
-![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/homepage_1.PNG)
+![homepage](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/homepage_1_phone.PNG)
 ---
 
 ### Restarting/Shutting down the Raspberry Pi
@@ -30,9 +30,11 @@ Similarly, the scanner web application provides an easy button to restart the pi
 ### Performing a scan
 1. From the homepage, press the "Perform Scan" Button
 2. From the Scan Page, enter a name for the file and select the desired scan settings. The following scan settings are recommended for a good balance of performance and speed.
-![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_1.PNG)
+3. Press the "Start Scan" Button to begin the scan.
 
-3. Press the "Start Scan" Button to begin the scan. 
+![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_1_phone.PNG)
+
+
 
 The scan process involves a few stages. The status of the scan will be conveyed in the GUI. You should see the following sequence:
 
@@ -42,11 +44,11 @@ The scan process involves a few stages. The status of the scan will be conveyed 
 - Resetting base to home position (~10-30 seconds depending on the starting position)
 - Initiating scan... (~2 seconds)
 - Scan in Progress... (duration of scan)
-- Finished scan!
+- Scan Complete!
 
-![scan progress 1](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2.PNG)
-![scan progress 2](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3.PNG)
-![scan progress 3](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4.PNG)
+Setup | Progress | Finished
+:-------------------------:|:-------------------------:|:-------------------------:
+![scan progress 1](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2_phone.PNG)  | ![scan progress 2](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3_phone.PNG)  |  ![scan progress 3](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4_phone.PNG)
 
 **Note:** The application might error in various places (underlying SDK, python bindings, python scanner script, node script etc.). Some of these errors are properly detected, and reported to the user via an error message on the front-end. However, in the early stages of development, occasionally an error slips through undetected and causes the script to hang. If the UI hasn't changed in a relatively long period of time, then it is likely some error occurred. If this is the case, the webapp should still receive routing requests. Simply navigate back to the homepage and reboot the Pi with the "Restart" button. Then connect to the `Pi3-AP` access point and try again.
 
@@ -58,14 +60,16 @@ Once you've performed a scan, you can download or delete the file from the `File
 - Use the dropdown to select a scan file.
 - Press the blue download button to download the scan file to your computer or phone. 
 - Press the red delete button to delete the scan file from the Raspberry Pi.
- 
-![file manager](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/file_manager_1.PNG
+
+![file manager](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/file_manager_1_phone.PNG
 )
+
+**Note:** The scanner only stores files in `.csv` format. If you select an alternate download format, the RaspberryPi has to convert the file to the new format before serving it. This can take a while depending on the file size (a medium density scan can take 5-10 seconds, while a high res scan can take almost 30 seconds to convert). You can always convert the `.csv` files from the SweepVisualizer desktop application as well.
 
 ---
 
 ### Viewing scan files
-**File Format:**
+**Default File Format:**
 
 Try opening a scan file in excel or any text editor. The format is incredibly simple.
 - `SCAN_INDEX`: the index of the 2D scan to which this point belongs. See more info in the Theory of Operation section [here](https://github.com/scanse/sweep-3d-scanner/wiki/Scanner-Scripts).
@@ -99,4 +103,4 @@ For an alternative viewing option (first person + Virtual Reality), checkout the
 
 **Converting:**
 
-You could easily strip away columns from the `.csv` file to yield an XYZ ASCII file format which some programs can work with. Additionally, the Sweep Visualizer can be used to export point cloud files in .PLY binary format. Again, see [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab) for details. These .PLY files can then be opened with freely available programs such as meshlab or cloudcompare. From those programs you can export in a variety of other file formats.
+If you require a file format that is not provided by the scanner, you can try opening the `.xyz` or `.ply` file formats in freely available programs such as meshlab or cloudcompare. From those programs you can export in a variety of other file formats which may be compatible with your software of choice.
