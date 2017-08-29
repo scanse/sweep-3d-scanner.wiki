@@ -19,9 +19,9 @@ Work in Progress...
 ---
 
 ### Restarting/Shutting down the Raspberry Pi
-You should avoid unplugging the Raspberry Pi from power, until it has shutdown properly. Failing to shutdown the Raspberry Pi before pulling power could result in a corrupted SD card, requiring a re-flash. 
+Avoid unplugging the Raspberry Pi from power until it has shutdown properly. Failing to shutdown the Raspberry Pi before pulling power could result in a corrupted SD card, requiring a re-flash. 
 
-The scanner web application makes it easy to shutdown the pi. Simply navigate to the home page at [http://172.24.1.1:8080](http://172.24.1.1:8080) and hit the red button that says "Shutdown Raspberry Pi". Once the led on the pi has stopped blinking and turned a solid red, you can disconnect the pi from the battery.
+The scanner web application makes it easy to shutdown the pi. Simply navigate to the home page at [http://172.24.1.1:8080](http://172.24.1.1:8080) and hit the red button that says "Shutdown Pi". Once the led on the pi has stopped blinking and turned a solid red, you can disconnect the pi from the battery.
 
 Similarly, the scanner web application provides an easy button to restart the pi. This can be useful when you encounter an error or a failed scan that seems to have upset the system.
 
