@@ -28,6 +28,7 @@ Similarly, the scanner web application provides an easy button to restart the pi
 ---
 
 ### Performing a scan
+**Note:** Make sure the MotorHAT is plugged into the battery, and that the sweep sensor is plugged into the Raspberry Pi.
 1. From the homepage, press the "Perform Scan" Button
 2. From the Scan Page, enter a name for the file and select the desired scan settings. The following scan settings are recommended for a good balance of performance and speed.
 3. Press the "Start Scan" Button to begin the scan.
