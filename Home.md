@@ -28,6 +28,7 @@ The goals of this documentation are:
   - Opening the Webapp in a browser
   - Restarting/Shutting down the Raspberry Pi
   - Performing a scan
+  - Scan Settings
   - Managing scan files
   - Viewing scan files
 - [[Scanner Scripts]]
