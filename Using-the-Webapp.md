@@ -1,7 +1,7 @@
 Work in Progress...
 - [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi)
 - [Opening the Webapp in a Browser](#opening-the-webapp-in-a-browser)
-- [Restarting/Shutting down the Raspberry Pi](#restarting/shutting-down-the-raspberry-pi)
+- [Restarting/Shutting down the Raspberry Pi](#restartingshutting-down-the-raspberry-pi)
 - [Performing a Scan](#performing-a-scan)
 - [Scan Settings](#scan-settings)
 - [Managing Scan Files](#managing-scan-files)
