@@ -1,8 +1,8 @@
 ### Concept
-The RaspberryPi creates a local access point and hosts a small webserver. Users can connect to the app from any device (phone or computer) without internet access.
+The RaspberryPi creates a local WiFi access point and hosts a small webserver. Users can connect to the app from any device (phone or computer) without internet access.
 
-- User connects to the RaspberryPi's access point
-- User navigates to the hosted webpage using a browser
+- User connects to the RaspberryPi's WiFi access point
+- User navigates to the hosted webpage using an internet browser
 - User interacts with scanner via webpage GUI
   - Specify scan parameters
   - Submit scan requests
@@ -15,7 +15,7 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 
 ### Design Philosophy
 - Simple dependencies or platform requirements
-- Simple messaging (ie: printing stringied JSON)
+- Simple messaging and IPC (ie: printing stringied JSON)
 - Simple languages (Javascript + python)
 - Familiar/standard environments (Node + express)
 
@@ -35,15 +35,15 @@ The RaspberryPi creates a local access point and hosts a small webserver. Users 
 
 ### Directory structure
 - `output_scans/`: where .csv output scan files are stored
-- `js/`: contains custom node modules uses by various routes
-- `public/`: contains static files (express will look here)
+- `js/`: contains custom node modules used by various routes
+- `public/`: contains client-side static files (express will look here)
   - `javascript/`
     - `pages/`: browser/client-side JavaScript (1 script for every page)
     - `scanner/`: a library for code shared by various pages (front-end scanner settings, helper functions etc).
   - `lib/`: libraries like jQuery
   - `stylesheets/`: style related stuff
 - `routes/`: contains scripts which handle routing + back-end logic
-- `scanner/`: contains python scripts for the actual scanner
+- `scanner/`: contains python scripts controlling the actual scanner
 - `views/`: contains jade templates (1 per page) which handle the front end view
 - `app.js`: the main entry point to the app
 
@@ -54,8 +54,7 @@ The idea is to let other libraries do all the heavy lifting (ie: `libsweep` + `s
 
 - nodejs 
 - python + numpy module
-- [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep)
-- [sweeppy](https://github.com/scanse/sweep-sdk/tree/master/sweeppy)
+- [libsweep](https://github.com/scanse/sweep-sdk/tree/master/libsweep) + [sweeppy](https://github.com/scanse/sweep-sdk/tree/master/sweeppy)
 
 ---
 
