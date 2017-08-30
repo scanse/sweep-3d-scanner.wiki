@@ -1,12 +1,18 @@
 Work in Progress...
-
+- [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi)
+- [Opening the Webapp in a Browser](#opening-the-webapp-in-a-browser)
+- [Restarting/Shutting down the Raspberry Pi](#restarting/shutting-down-the-raspberry-pi)
+- [Performing a Scan](#performing-a-scan)
+- [Scan Settings](#scan-settings)
+- [Managing Scan Files](#managing-scan-files)
+- [Viewing Scan Files](#viewing-scan-files)
 ---
 
 ### Connecting to the Raspberry Pi
 1. Turn on the Raspberry Pi by connecting it to the battery.
 2. Go to your computer/phone wifi settings and connect to the `Pi3-AP` network using password `raspberry`.
 
-**Note:** If your Raspberry Pi is not connected to Ethernet, your wifi settings might show a warning that you are not connected to the internet. You do not need internet to use the scanner web application, as your computer is connected to the Raspberry Pi's hosted wifi access point. However, if you want to develop or modify the code, you'll want to connect the Raspberry Pi to Ethernet.
+**Note:** If your Raspberry Pi is not connected to Ethernet, your WiFi settings might show a warning that the `Pi3-AP` network does not have internet access. This is expected. Using the scanner web application does NOT require internet access on either your device or the RaspberryPi. The `Pi3-AP` network is the Raspberry Pi's hosted WiFi access point and your device will communicate with the scanner over that local network without involving the internet.
 
 ---
 
@@ -21,16 +27,16 @@ Work in Progress...
 ### Restarting/Shutting down the Raspberry Pi
 Avoid unplugging the Raspberry Pi from power until it has shutdown properly. Failing to shutdown the Raspberry Pi before pulling power could result in a corrupted SD card, requiring a re-flash. 
 
-The scanner web application makes it easy to shutdown the pi. Simply navigate to the home page at [http://172.24.1.1:8080](http://172.24.1.1:8080) and hit the red button that says "Shutdown Pi". Once the led on the pi has stopped blinking and turned a solid red, you can disconnect the pi from the battery.
+The scanner web application makes it easy to shutdown the pi. Simply navigate to the webapp's home page at [http://172.24.1.1:8080](http://172.24.1.1:8080) and hit the red button that says "Shutdown Pi". Once the LED on the pi has stopped blinking and turns a solid red, you can disconnect the pi from the battery.
 
 Similarly, the scanner web application provides an easy button to restart the pi. This can be useful when you encounter an error or a failed scan that seems to have upset the system.
 
 ---
 
-### Performing a scan
+### Performing a Scan
 **Note:** Make sure the MotorHAT is plugged into the battery, and that the sweep sensor is plugged into the Raspberry Pi.
 1. From the homepage, press the "Perform Scan" Button
-2. From the Scan Page, enter a name for the file and select the desired scan settings. The following scan settings are recommended for a good balance of performance and speed.
+2. From the Scan Page, enter a name for the file and select the desired scan settings. The default scan settings are recommended for a good balance of performance and speed. See the [Scan Settings](#scan-settings) section for more details.
 3. Press the "Start Scan" Button to begin the scan.
 
 ![scan settings](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_1_phone.PNG)
@@ -55,7 +61,24 @@ Setup | Progress | Finished
 
 ---
 
-### Managing scan files
+### Scan Settings
+The scan settings allow users to balance resolution, accuracy and scan duration depending on their needs. Below is a table showing resolution and scan duration for various settings. The Sweep sensor is more accurate and works better in direct sunlight when operating at slower sample rates. So while a 1Hz/500Hz combo and a 2Hz/1000Hz combo yield the sample final resolution, the former will be more accurate at the cost of a longer scan duration.
+
+**Note:** The Sweep sensor uses a form of adaptive sampling, and therefore the sample rate is not fixed. These settings are average estimates. For more information, see [this article](https://support.scanse.io/hc/en-us/articles/115006333327-Theory-of-Operation).
+
+| Scan Type    |    Motor Speed (Hz) | Sample Rate (Hz)   | Final Resolution (samples/deg)  | Scan Duration (seconds) |
+| :---         |     :---:      |    :---:      |    :---:           |    :---:        |
+|  Full Scan (360 Deg)  | 1 | 500 | 1.39 | 268 |
+|  Full Scan (360 Deg)  | 1 | 750 | 2.08 | 402 |
+|  Full Scan (360 Deg)  | 1 | 1000| 2.78| 535 |
+|  Full Scan (360 Deg)  | 2 | 500 | 0.69 | 63 |
+|  Full Scan (360 Deg)  | 2 | 750 | 1.04 | 90 |
+|  Full Scan (360 Deg)  | 2 | 1000| 1.39 | 134 |
+
+
+---
+
+### Managing Scan Files
 Once you've performed a scan, you can download or delete the file from the `File Manager`, which is accessible from the button on the home page. 
 
 - Use the dropdown to select a scan file.
@@ -69,7 +92,7 @@ Once you've performed a scan, you can download or delete the file from the `File
 
 ---
 
-### Viewing scan files
+### Viewing Scan Files
 **Default File Format:**
 
 Try opening a scan file in excel or any text editor. The format is incredibly simple.
