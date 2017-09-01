@@ -15,7 +15,7 @@ The RaspberryPi creates a local WiFi access point and hosts a small webserver. U
 
 ### Design Philosophy
 - Simple dependencies or platform requirements
-- Simple messaging and IPC (ie: printing stringied JSON)
+- Simple messaging and IPC (ie: printing stringified JSON)
 - Simple languages (Javascript + python)
 - Familiar/standard environments (Node + express)
 
