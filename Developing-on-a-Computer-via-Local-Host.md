@@ -30,4 +30,4 @@ Once installed, execute the webapp with the dummy flag:
 node ./app.js -d
 ```
 
-Then, use a web-browser (such as google chrome) on same computer to navigate to [`http://127.0.0.1:8080`](http://127.0.0.1:8080) to use the webapp over local host with a simulated scanner.
+Then, use a web-browser (such as google chrome) on same computer to navigate to [`http://127.0.0.1:8080`](http://127.0.0.1:8080). From there you can use the webapp over local host with a simulated scanner.
