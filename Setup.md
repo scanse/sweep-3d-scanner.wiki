@@ -26,9 +26,9 @@ sudo raspi-config --expand-rootfs
 sudo reboot
 ```
 
-**Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
+> **Note:** While the pre-built images allow one to create a functional-scanner with limited setup, the project is still in development. There are a few dependencies and codebases that all come together to produce a working application. After flashing an image, we suggest you connect (ssh) to the pi and peruse the contents. The more you understand the processes involved, the easier it will be to troubleshoot issues and create lasting solutions.
 
-**Note:** It is likely that the latest pre-built image is out of date with the latest `sweep-3d-scanner` code, bug fixes and features. If you don't want to wait for a new image, you can install the latest image, ssh into the rPi and update the `sweep-3d-scanner` code. See the later section on [updating existing code](#updating-existing-code).
+> **Note:** It is likely that the latest pre-built image is out of date with the latest `sweep-3d-scanner` code, bug fixes and features. If you don't want to wait for a new image, you can install the latest image, ssh into the rPi and update the `sweep-3d-scanner` code. See the later section on [updating existing code](#updating-existing-code).
 
 ---
 
@@ -43,7 +43,7 @@ But, in order to modify, develop and update code on the Pi, you'll have to conne
 ---
 
 ### Updating Existing Code
-**Note:** Start by re-flashing the SD card with the latest release (pre-built image). You can check the [releases page](https://github.com/scanse/sweep-3d-scanner/releases) for new releases. 
+> **Note:** Start by re-flashing the SD card with the latest release (pre-built image). You can check the [releases page](https://github.com/scanse/sweep-3d-scanner/releases) for new releases. 
 
 If you want to update code in between releases, it is possible to update the existing code on a pre-built image:
 
