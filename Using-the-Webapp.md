@@ -12,7 +12,7 @@ Work in Progress...
 1. Turn on the Raspberry Pi by connecting it to the battery.
 2. Go to your computer/phone wifi settings and connect to the `Pi3-AP` network using password `raspberry`.
 
-**Note:** If your Raspberry Pi is not connected to Ethernet, your WiFi settings might show a warning that the `Pi3-AP` network does not have internet access. This is expected. Using the scanner web application does NOT require internet access on either your device or the RaspberryPi. The `Pi3-AP` network is the Raspberry Pi's hosted WiFi access point and your device will communicate with the scanner over that local network without involving the internet.
+> **Note:** If your Raspberry Pi is not connected to Ethernet, your WiFi settings might show a warning that the `Pi3-AP` network does not have internet access. This is expected. Using the scanner web application does NOT require internet access on either your device or the RaspberryPi. The `Pi3-AP` network is the Raspberry Pi's hosted WiFi access point and your device will communicate with the scanner over that local network without involving the internet.
 
 ---
 
@@ -34,7 +34,7 @@ Similarly, the scanner web application provides an easy button to restart the pi
 ---
 
 ### Performing a Scan
-**Note:** Make sure the MotorHAT is plugged into the battery, and that the sweep sensor is plugged into the Raspberry Pi.
+> **Note:** Make sure the MotorHAT is plugged into the battery, and that the sweep sensor is plugged into the Raspberry Pi.
 1. From the homepage, press the "Perform Scan" Button
 2. From the Scan Page, enter a name for the file and select the desired scan settings. The default scan settings are recommended for a good balance of performance and speed. See the [Scan Settings](#scan-settings) section for more details.
 3. Press the "Start Scan" Button to begin the scan.
@@ -57,7 +57,7 @@ Setup | Progress | Finished
 :-------------------------:|:-------------------------:|:-------------------------:
 ![scan progress 1](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_2_phone.PNG)  | ![scan progress 2](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_3_phone.PNG)  |  ![scan progress 3](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/scan_progress_4_phone.PNG)
 
-**Note:** The application might error in various places (underlying SDK, python bindings, python scanner script, node script etc.). Some of these errors are properly detected, and reported to the user via an error message on the front-end. However, in the early stages of development, occasionally an error slips through undetected and causes the script to hang. If the UI hasn't changed in a relatively long period of time, then it is likely some error occurred. If this is the case, the webapp should still receive routing requests. Simply navigate back to the homepage and reboot the Pi with the "Restart" button. Then connect to the `Pi3-AP` access point and try again.
+> **Note:** The application might error in various places (underlying SDK, python bindings, python scanner script, node script etc.). Some of these errors are properly detected, and reported to the user via an error message on the front-end. However, in the early stages of development, occasionally an error slips through undetected and causes the script to hang. If the UI hasn't changed in a relatively long period of time, then it is likely some error occurred. If this is the case, the webapp should still receive routing requests. Simply navigate back to the homepage and reboot the Pi with the "Restart" button. Then connect to the `Pi3-AP` access point and try again.
 
 ---
 
@@ -89,7 +89,7 @@ Once you've performed a scan, you can download or delete the file from the `File
 ![file manager](https://s3.amazonaws.com/scanse/3D-Scanner/docs/imgs/webapp/file_manager_1_phone.PNG
 )
 
-**Note:** The scanner only stores files in `.csv` format. If you select an alternate download format, the RaspberryPi has to convert the file to the new format before serving it. This can take a while depending on the file size (a medium density scan can take 5-10 seconds, while a high res scan can take almost 30 seconds to convert). You can always convert the `.csv` files from the SweepVisualizer desktop application as well.
+> **Note:** The scanner only stores files in `.csv` format. If you select an alternate download format, the RaspberryPi has to convert the file to the new format before serving it. This can take a while depending on the file size (a medium density scan can take 5-10 seconds, while a high res scan can take almost 30 seconds to convert). You can always convert the `.csv` files from the SweepVisualizer desktop application as well.
 
 ---
 
