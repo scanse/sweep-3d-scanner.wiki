@@ -1,4 +1,5 @@
 Work in Progress...
+- [Overview Video](#overview-video)
 - [Connecting to the Raspberry Pi](#connecting-to-the-raspberry-pi)
 - [Opening the Webapp in a Browser](#opening-the-webapp-in-a-browser)
 - [Restarting/Shutting down the Raspberry Pi](#restartingshutting-down-the-raspberry-pi)
@@ -7,7 +8,10 @@ Work in Progress...
 - [Managing Scan Files](#managing-scan-files)
 - [Viewing Scan Files](#viewing-scan-files)
 ---
+### Overview Video:
+[![Sweep 3D Scanner Video Tutorial](http://img.youtube.com/vi/JK1Q7ec-8VA/0.jpg)](http://www.youtube.com/watch?v=JK1Q7ec-8VA "Sweep 3D Scanner Demonstration: Capturing & Editing")
 
+---
 ### Connecting to the Raspberry Pi
 1. Turn on the Raspberry Pi by connecting it to the battery.
 2. Go to your computer/phone wifi settings and connect to the `Pi3-AP` network using password `raspberry`.
