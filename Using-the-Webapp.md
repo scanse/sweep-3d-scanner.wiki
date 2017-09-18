@@ -120,11 +120,11 @@ It should be easy to integrate these scan files into your own software or pipeli
 
 **Viewing:**
 
-The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) can open the `.csv` point cloud files directly, and provides a lot of useful features, including:
+The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) can open the scanner's point cloud files directly, and provides a lot of useful features, including:
 - viewing multiple 3D scan files
 - transforming 3D scan files
 - merging transformed 3D scan files
-- exporting merged results
+- exporting merged results in various formats
 
 For more information regarding these tools, see the article: [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab).
 
