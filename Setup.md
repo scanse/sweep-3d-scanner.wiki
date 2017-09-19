@@ -113,7 +113,7 @@ sudo reboot
 ### Setting up Raspberry Pi from Scratch
 Even if you are developing and modifying the code, it can be easier to start with the pre-built image. However, if you are really determined to set up the Pi from scratch, here are the general steps:
 
-1. Use [Etcher](https://etcher.io/) to install the latest Raspbian image (`Jessie-Lite`) from [https://www.raspberrypi.org/downloads/raspbian/](https://www.raspberrypi.org/downloads/raspbian/) onto the Pi.
+1. Use [Etcher](https://etcher.io/) to install the latest Raspbian `Jessie Lite` image from [here](http://downloads.raspberrypi.org/raspbian/images/raspbian-2017-07-05/) onto the Pi.
 
 2. Setup the Pi:
 Use a monitor and keyboard to access Raspi-config, and:
@@ -122,6 +122,12 @@ Use a monitor and keyboard to access Raspi-config, and:
   - Enable I2C (Interfacing Options -> I2C)
   - Disable the login shell access over serial (Interfacing Options -> Serial)
   - Enable the serial port hardware (Interfacing Options -> Serial)
+
+Disable bluetooth on the main uart so the BNO055 IMU can communicate over serial. Use `sudo nano /boot/config.txt` to add the following line to the bottom of `/boot/config.txt`:
+```bash
+# Disable Bluetooth so BNO055 IMU can use the serial interface
+dtoverlay=pi3-disable-bt
+```
 
 Plug the pi into Ethernet and update:
 ```bash
@@ -204,6 +210,12 @@ cd /home/pi/code/scanse/
 git clone https://github.com/scanse/Adafruit-Motor-HAT-Python-Library
 cd Adafruit-Motor-HAT-Python-Library
 sudo apt-get install python-dev
+sudo python setup.py install
+
+# install Adafruit python library for BNO055 IMU
+cd /home/pi/code/scanse/
+git clone https://github.com/adafruit/Adafruit_Python_BNO055.git
+cd Adafruit_Python_BNO055
 sudo python setup.py install
 ```
 
