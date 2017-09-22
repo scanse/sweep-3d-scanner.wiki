@@ -101,7 +101,6 @@ Once you've performed a scan, you can download or delete the file from the `File
 **Default File Format:**
 
 Try opening a `.csv` scan file in excel or any text editor. The format is incredibly simple.
-- `SCAN_INDEX`: the index of the 2D scan to which this point belongs. See more info in the Theory of Operation section [here](https://github.com/scanse/sweep-3d-scanner/wiki/Scanner-Scripts).
 - `X`: the x coordinate of the 3d point
 - `Y`: the y coordinate of the 3d point
 - `Z`: the z coordinate of the 3d point
@@ -109,10 +108,10 @@ Try opening a `.csv` scan file in excel or any text editor. The format is incred
 
 Example:
 ```csv
-SCAN_INDEX,X,Y,Z,SIGNAL_STRENGTH
-0,-1,-89,498,183
-0,-1,-84,493,191
-0,-1,-79,495,191
+X,Y,Z,SIGNAL_STRENGTH
+-1,-89,498,183
+-1,-84,493,191
+-1,-79,495,191
 ....
 ```
 
@@ -120,13 +119,14 @@ It should be easy to integrate these scan files into your own software or pipeli
 
 **Viewing:**
 
-The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) can open the scanner's point cloud files directly, and provides a lot of useful features, including:
+The [Sweep Visualizer](https://support.scanse.io/hc/en-us/sections/207173067-Sweep-Visualizer) can open any of the scanner's point cloud file formats directly, including `.csv`, `.ply`, `.ply (binary)` and `.xyz`. The Visualizer provides a lot of useful features, including:
 - viewing multiple 3D scan files
 - transforming 3D scan files
 - merging transformed 3D scan files
 - exporting merged results in various formats
+- first person view to walk around your scans
 
-For more information regarding these tools, see the article: [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab).
+For more information regarding these tools, see the article: [Intro to the Map Tab](https://support.scanse.io/hc/en-us/articles/115005980407-Intro-to-the-Map-Tab), and the [overview video](#overview-video).
 
 For an alternative viewing option (first person + Virtual Reality), checkout the [Unity Viewer project](https://github.com/scanse/sweep-3d-scanner-unity-viewer).
 
