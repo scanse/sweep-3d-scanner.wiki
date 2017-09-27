@@ -18,6 +18,7 @@ Work in Progress...
 
 > **Note:** If your Raspberry Pi is not connected to Ethernet, your WiFi settings might show a warning that the `Pi3-AP` network does not have internet access. This is expected. Using the scanner web application does NOT require internet access on either your device or the RaspberryPi. The `Pi3-AP` network is the Raspberry Pi's hosted WiFi access point and your device will communicate with the scanner over that local network without involving the internet.
 
+> **Note:** If the battery is low, you can charge it using a micro USB cable. You can run the scanner while charging ONLY if using a **2 amp or higher** charger. Otherwise the scanner will not receive enough current to properly power the sweep and the Raspberry Pi. This is because the battery switches to a pass through power mode while charging. In this mode, the scanner only receives power from the charging source and not the battery itself.
 ---
 
 ### Opening the Webapp in a browser
